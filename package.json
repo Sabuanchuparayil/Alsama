@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "start": "next start",
+    "start": "MALLOC_ARENA_MAX=2 next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
     "create-admin": "tsx scripts/create-admin.ts",
@@ -27,6 +27,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "resend": "^2.0.0",
+    "sharp": "^0.33.5",
     "zod": "^3.22.0"
   },
   "engines": {

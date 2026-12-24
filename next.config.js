@@ -12,8 +12,11 @@ const nextConfig = {
         hostname: '**.cloudinary.com',
       },
     ],
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // WebP only: AVIF encoding made server memory climb and not come back down.
+    formats: ['image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Uploaded images get a new URL when replaced, so keep resized copies for 30 days.
+    minimumCacheTTL: 2592000,
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   compress: true,
